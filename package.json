@@ -4,6 +4,39 @@
   "private": true,
   "version": "0.1.0",
   "description": "浏览器扩展，在任意页面通过右键菜单或工具栏图标打开独立工具面板，集中提供开发中常用的编码解码、格式转换和校验能力",
+  "keywords": [
+    "browser-extension",
+    "devtools",
+    "encode",
+    "decode",
+    "base64",
+    "url",
+    "unicode",
+    "html-entity",
+    "hex",
+    "jwt",
+    "timestamp",
+    "hash",
+    "md5",
+    "sha",
+    "aes",
+    "cipher",
+    "crypto",
+    "radix",
+    "converter"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qiuye-zhou/codetool.git"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/qiuye-zhou/codetool/issues"
+  },
+  "homepage": "https://github.com/qiuye-zhou/codetool#readme",
+  "engines": {
+    "node": ">=18"
+  },
   "type": "module",
   "scripts": {
     "build": "cross-env NODE_ENV=production run-s clear build:web build:prepare",
