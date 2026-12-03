@@ -9,6 +9,7 @@ import {
 } from 'vue'
 
 import TabBar from './components/TabBar.vue'
+import logoMark from '@/assets/logo-mark.svg'
 
 // 各功能标签页（懒加载）
 const tabs = [
@@ -91,33 +92,14 @@ function selectTab(id: string) {
 
 watch(activeId, (val) => localStorage.setItem('codetool:tab', val))
 
-// 主题
-const isDark = ref(
-  localStorage.getItem('codetool:theme') === 'dark' ||
-    (localStorage.getItem('codetool:theme') === null &&
-      window.matchMedia?.('(prefers-color-scheme: dark)').matches),
-)
-
-function applyTheme() {
-  document.documentElement.classList.toggle('dark', isDark.value)
-}
-function toggleTheme() {
-  isDark.value = !isDark.value
-}
-watch(isDark, (val) => {
-  localStorage.setItem('codetool:theme', val ? 'dark' : 'light')
-  applyTheme()
-})
-
 onMounted(() => {
-  applyTheme()
   window.addEventListener('keydown', onKeydown)
 })
 onUnmounted(() => {
   window.removeEventListener('keydown', onKeydown)
 })
 
-// 全局快捷键：Alt+1..9 切换标签，Ctrl+Shift+D 切换主题
+// 全局快捷键：Alt+1..9 切换标签
 function onKeydown(e: KeyboardEvent) {
   if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
     const idx = parseInt(e.key, 10)
@@ -128,69 +110,23 @@ function onKeydown(e: KeyboardEvent) {
       return
     }
   }
-  if (e.ctrlKey && e.shiftKey && (e.key === 'D' || e.key === 'd')) {
-    e.preventDefault()
-    toggleTheme()
-  }
 }
 </script>
 
 <template>
-  <div
-    class="h-full flex flex-col bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100"
-  >
+  <div class="h-full flex flex-col bg-neutral-100 text-neutral-900">
     <!-- 顶栏 -->
     <header
-      class="flex items-center gap-3 px-4 h-12 shrink-0 border-b border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 backdrop-blur"
+      class="flex h-14 shrink-0 items-center gap-3 px-4 border-b border-neutral-200 bg-white"
     >
       <div class="flex items-center gap-2">
-        <div
-          class="w-7 h-7 rounded-lg bg-linear-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-xs font-bold font-mono-code shadow"
-        >
-          &lt;/&gt;
-        </div>
+        <img :src="logoMark" alt="CodeTool" class="h-8 w-8 shrink-0" />
         <div class="flex flex-col leading-none">
           <span class="text-sm font-semibold">CodeTool</span>
-          <span class="text-[10px] text-slate-400">编码工具面板</span>
+          <span class="text-[11px] text-neutral-400 mt-0.5">编码工具面板</span>
         </div>
       </div>
       <div class="flex-1" />
-      <button
-        class="p-1.5 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer"
-        :title="isDark ? '切换浅色 (Ctrl+Shift+D)' : '切换深色 (Ctrl+Shift+D)'"
-        @click="toggleTheme"
-      >
-        <!-- sun / moon icon -->
-        <svg
-          v-if="isDark"
-          xmlns="http://www.w3.org/2000/svg"
-          class="w-4 h-4"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path
-            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-          />
-        </svg>
-        <svg
-          v-else
-          xmlns="http://www.w3.org/2000/svg"
-          class="w-4 h-4"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-      </button>
     </header>
 
     <!-- 标签栏 -->
@@ -209,7 +145,7 @@ function onKeydown(e: KeyboardEvent) {
 
     <!-- 底栏快捷键提示 -->
     <footer
-      class="shrink-0 px-3 h-7 text-[11px] text-slate-400 flex items-center gap-3 border-t border-slate-200 dark:border-slate-700 bg-white/60 dark:bg-slate-800/60"
+      class="shrink-0 px-3 h-7 text-[11px] text-neutral-400 flex items-center gap-3 border-t border-neutral-200 bg-white"
     >
       <span><kbd>Alt+1~9</kbd> 切换标签</span>
       <span class="hidden md:inline"
@@ -229,12 +165,9 @@ kbd {
   display: inline-block;
   padding: 0 4px;
   border-radius: 3px;
-  background: rgba(148, 163, 184, 0.2);
+  background: rgba(212, 212, 212, 0.4);
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   line-height: 16px;
-}
-.dark kbd {
-  background: rgba(51, 65, 85, 0.6);
 }
 </style>

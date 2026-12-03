@@ -50,13 +50,13 @@ async function copy(text: string, e: MouseEvent) {
 
 <template>
   <div class="h-full flex flex-col p-3 gap-2">
-    <div class="text-xs text-slate-500 dark:text-slate-400">
+    <div class="text-xs text-neutral-500">
       在任意一个框中输入数字，其它进制自动同步（任意精度，支持负数）。
     </div>
 
     <div
       v-if="error"
-      class="text-xs text-red-500 dark:text-red-400 flex items-center gap-1"
+      class="rounded-lg bg-neutral-100 px-3 py-2 text-xs text-neutral-900 flex items-center gap-1.5"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -76,14 +76,14 @@ async function copy(text: string, e: MouseEvent) {
       <div
         v-for="f in RADIX_FIELDS"
         :key="f.base"
-        class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden flex flex-col"
+        class="rounded-lg border border-neutral-200 bg-white overflow-hidden flex flex-col"
       >
         <div
-          class="flex items-center justify-between px-3 py-1.5 text-xs font-medium bg-slate-100 dark:bg-slate-700/50"
+          class="flex items-center justify-between px-3 py-1.5 text-xs font-medium bg-neutral-50"
         >
           <span>{{ f.label }}</span>
           <button
-            class="text-blue-600 dark:text-blue-400 hover:underline disabled:opacity-30 cursor-pointer"
+            class="text-neutral-400 hover:text-neutral-900 transition disabled:opacity-30 cursor-pointer"
             :disabled="!values[f.base]"
             @click="(e) => copy(values[f.base], e)"
           >
@@ -94,7 +94,7 @@ async function copy(text: string, e: MouseEvent) {
           :value="values[f.base]"
           spellcheck="false"
           :placeholder="`输入 ${f.label}`"
-          class="px-3 py-2 text-sm font-mono-code bg-transparent outline-none text-slate-700 dark:text-slate-200"
+          class="px-3 py-2 text-sm font-mono-code bg-transparent outline-none text-neutral-700"
           @input="onInput(f.base, ($event.target as HTMLInputElement).value)"
         />
       </div>

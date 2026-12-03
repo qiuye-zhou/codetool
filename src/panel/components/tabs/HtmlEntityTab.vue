@@ -19,7 +19,7 @@ const decoder = (s: string) => htmlDecode(s)
   >
     <template #options>
       <div
-        class="px-3 pt-2 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400"
+        class="px-3 pt-2 flex items-center gap-3 text-xs text-neutral-500"
       >
         <span>编码方式：</span>
         <label class="flex items-center gap-1 cursor-pointer">
@@ -27,7 +27,7 @@ const decoder = (s: string) => htmlDecode(s)
             v-model="mode"
             type="radio"
             value="named"
-            class="accent-blue-500"
+            class="accent-neutral-900"
           />
           命名实体 <code class="text-[10px]">&amp;lt;</code>
         </label>
@@ -36,7 +36,7 @@ const decoder = (s: string) => htmlDecode(s)
             v-model="mode"
             type="radio"
             value="numeric"
-            class="accent-blue-500"
+            class="accent-neutral-900"
           />
           数字实体 <code class="text-[10px]">&amp;#123;</code>
         </label>
